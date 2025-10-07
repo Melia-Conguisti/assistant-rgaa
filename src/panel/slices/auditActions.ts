@@ -53,7 +53,7 @@ export const startFullAudit = createAsyncThunk<void, void, {state: RootState}>(
 			const hasPertinentInTitle = test.title.toLowerCase().includes('pertinent');
 			
 			if (hasPertinentInTitle) {
-				alert(`🤖 DÉTECTION IA: Test ${testId} détecté comme "Contrôle IA" (contient "pertinent"): "${test.title}"`);
+				console.log(`🤖 [DEBUG IA] Test ${testId} détecté comme "Contrôle IA" (contient "pertinent"): "${test.title}"`);
 				return true;
 			}
 			
@@ -79,10 +79,8 @@ export const startFullAudit = createAsyncThunk<void, void, {state: RootState}>(
 		
 		if (testsControleIA > 0) {
 			console.log('🤖 [DEBUG] Tests "Contrôle IA" détectés et exclus du calcul');
-			alert(`🤖 DÉTECTION IA: ${testsControleIA} tests "Contrôle IA" détectés et exclus du calcul`);
 		} else {
 			console.log('⚠️ [DEBUG] Aucun test "Contrôle IA" détecté - vérifiez la détection');
-			alert('⚠️ DÉTECTION IA: Aucun test "Contrôle IA" détecté - vérifiez la détection');
 		}
 		
 		console.log("🔍 [DEBUG] ===== FIN DIAGNOSTIC AUDIT =====");
@@ -118,11 +116,6 @@ export const startFullAudit = createAsyncThunk<void, void, {state: RootState}>(
 				dispatch(updateProgress(currentTest));
 
 				// Vérifier si c'est un test "Contrôle IA" AVANT l'audit
-				console.log(`🔍 [DEBUG IA] Vérification du test ${test.id}:`, {
-					title: test.title,
-					titleLower: test.title.toLowerCase()
-				});
-				
 				if (isTestControleIA(test.id)) {
 					console.log(`🤖 [AUDIT] Test ${test.id} identifié comme "Contrôle IA" - marqué comme NA`);
 					
